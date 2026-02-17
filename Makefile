@@ -229,7 +229,8 @@ Middlewares/Third_Party/mbedTLS/library/x509_crt.c \
 Middlewares/Third_Party/mbedTLS/library/x509_csr.c \
 Middlewares/Third_Party/mbedTLS/library/xtea.c \
 Core/Src/sysmem.c \
-Core/Src/syscalls.c  
+Core/Src/syscalls.c \
+Core/logger/logger.c
 
 # ASM sources
 ASM_SOURCES =  \
@@ -348,7 +349,8 @@ C_INCLUDES =  \
 -IMiddlewares/Third_Party/LwIP/src/include/compat/stdc \
 -IMiddlewares/Third_Party/LwIP/system/arch \
 -IMiddlewares/Third_Party/mbedTLS/include \
--IDrivers/CMSIS/Include
+-IDrivers/CMSIS/Include \
+-ICore/logger
 
 
 # compile gcc flags
