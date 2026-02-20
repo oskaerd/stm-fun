@@ -67,13 +67,24 @@ HAL_UART_Transmit(&huart3, buf, len, timeout);
 ```
 
 ### Task and RTOS Patterns
-Tasks are created via CMSIS-RTOS V2 API (`cmsis_os.h`):
+**This project uses CMSIS-RTOS V2 API** wrapping FreeRTOS. Always use CMSIS functions, NOT native FreeRTOS:
+
 ```c
+// ✅ DO use CMSIS-RTOS V2
 osThreadNew(StartDefaultTask, NULL, &defaultTask_attributes);
-osDelay(timeout_ms);  // Block current task
-osKernelStart();       // Start scheduler after thread creation
+osDelay(timeout_ms);
+osSemaphoreNew(1, 1, NULL);           // Binary semaphore
+osMutexNew(NULL);                      // Mutex
+osMessageQueueNew(10, sizeof(int), NULL);  // Queue
+
+// ❌ DON'T use native FreeRTOS
+xTaskCreate(...);
+vTaskDelay(...);
+xSemaphoreCreateBinary();
+xQueueCreate(...);
 ```
-Thread stack size in `defaultTask_attributes.stack_size = 256 * 4` bytes.
+
+Thread stack size in `defaultTask_attributes.stack_size = 256 * 4` bytes (words, not bytes).
 
 ## Integration Points
 

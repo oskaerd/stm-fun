@@ -76,7 +76,10 @@ void StartDefaultTask(void *argument);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-
+void PlatformInit()
+{
+    LoggerInit(LOG_LEVEL_DEBUG);
+}
 /* USER CODE END 0 */
 
 /**
@@ -96,7 +99,7 @@ int main(void)
   HAL_Init();
 
   /* USER CODE BEGIN Init */
-
+  PlatformInit();
   /* USER CODE END Init */
 
   /* Configure the system clock */

@@ -13,8 +13,6 @@ typedef enum {
 #define LOG_WARNING(format, ...) LogMessage(LOG_LEVEL_WARNING, format, ##__VA_ARGS__)
 #define LOG_ERROR(format, ...) LogMessage(LOG_LEVEL_ERROR, format, ##__VA_ARGS__)
 
-#define MAX_LOG_MESSAGE_LENGTH 120
-
 void LoggerInit(LogLevel level);
 void LogMessage(LogLevel level, const char* format, ...);
 void SetLogLevel(LogLevel level);
