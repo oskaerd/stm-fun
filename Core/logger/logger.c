@@ -23,13 +23,13 @@ static struct {
 
 extern UART_HandleTypeDef huart3;
 
-void LoggerInit(LogLevel level)
+void Logger_Init(LogLevel level)
 {
     _loggerContext.currentLogLevel = level;
     _loggerContext.lock = osSemaphoreNew(1, 1, NULL);
 }
 
-void LogMessage(LogLevel level, const char* format, ...)
+void Logger_LogMessage(LogLevel level, const char* format, ...)
 {
     // Skip messages below the current log level
     if (level < _loggerContext.currentLogLevel) {
@@ -61,7 +61,7 @@ void LogMessage(LogLevel level, const char* format, ...)
 
     // this should be some "go" method
     // I think some kind of subscription/observer would be cool. but i want to see sth in the output
-    HAL_UART_Transmit(&huart3, (uint8_t*)format, strlen(format), HAL_MAX_DELAY);
+    HAL_UART_Transmit(&huart3, (uint8_t*)messageBuffer, strlen(format), HAL_MAX_DELAY);
     osSemaphoreRelease(_loggerContext.lock);
 }
 
