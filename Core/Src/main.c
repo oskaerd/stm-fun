@@ -78,7 +78,7 @@ void StartDefaultTask(void *argument);
 /* USER CODE BEGIN 0 */
 void PlatformInit()
 {
-    LoggerInit(LOG_LEVEL_DEBUG);
+  LoggerInit(LOG_LEVEL_DEBUG);
 }
 /* USER CODE END 0 */
 
@@ -99,7 +99,6 @@ int main(void)
   HAL_Init();
 
   /* USER CODE BEGIN Init */
-  PlatformInit();
   /* USER CODE END Init */
 
   /* Configure the system clock */
@@ -126,6 +125,7 @@ int main(void)
 
   /* USER CODE BEGIN RTOS_MUTEX */
   /* add mutexes, ... */
+  PlatformInit();
   /* USER CODE END RTOS_MUTEX */
 
   /* USER CODE BEGIN RTOS_SEMAPHORES */
@@ -459,11 +459,15 @@ void StartDefaultTask(void *argument)
 {
   /* USER CODE BEGIN 5 */
   /* Infinite loop */
-  const int delay = 500;
+  const int delay = 1000;
+  HAL_GPIO_WritePin(LD1_GPIO_Port, LD1_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(LD2_GPIO_Port, LD2_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(LD3_GPIO_Port, LD3_Pin, GPIO_PIN_RESET);
+
   for(;;)
   {
     HAL_GPIO_TogglePin(LD1_GPIO_Port, LD1_Pin);
-    osDelay(delay);
+    osDelay(delay / portTICK_PERIOD_MS);
   }
   /* USER CODE END 5 */
 }
@@ -501,6 +505,7 @@ void Error_Handler(void)
   __disable_irq();
   while (1)
   {
+    HAL_GPIO_WritePin(LD1_GPIO_Port, LD1_Pin, GPIO_PIN_RESET);
   }
   /* USER CODE END Error_Handler_Debug */
 }
