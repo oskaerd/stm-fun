@@ -163,6 +163,7 @@ Core/Src/sysmem.c \
 Core/Src/syscalls.c \
 Core/logger/logger.c \
 Tasks/cli.c \
+Drivers/leds/Leds.c \
 Middlewares/Third_Party/LwIP/src/netif/ppp/ecp.c
 
 # ASM sources
@@ -260,6 +261,7 @@ C_INCLUDES =  \
 -IMiddlewares/Third_Party/LwIP/src/include \
 -IMiddlewares/Third_Party/LwIP/system \
 -IDrivers/CMSIS/Include \
+-IDrivers/leds \
 -IDrivers/STM32F7xx_HAL_Driver/Inc \
 -IDrivers/STM32F7xx_HAL_Driver/Inc/Legacy \
 -IMiddlewares/Third_Party/FreeRTOS/Source/include \

@@ -4,6 +4,7 @@
 #include "common.h"
 #include "logger.h"
 #include "cmsis_os.h"
+#include "Leds.h"
 
 #define RX_COMMANDS_COUNT (4)
 #define PARAMS_BUFSIZE (28)
@@ -30,22 +31,11 @@ void CLI_GetTaskConfig(osThreadAttr_t* config)
     config->priority = osPriorityLow;
 }
 
-void CLI_Init(void)
-{
-    rxQueue = osMessageQueueNew(RX_COMMANDS_COUNT, UART_RX_BUFFER_SIZE, NULL);
-    StartUART_RX();
-}
-
 // TODO Move it to drv
 #include "stm32f7xx_hal.h"
 extern UART_HandleTypeDef huart3;
 static uint8_t rxBuffer[UART_RX_BUFFER_SIZE];
 static uint8_t characterIndex = 1;
-
-void StartUART_RX(void)
-{
-    HAL_UART_Receive_IT(&huart3, &rxBuffer[characterIndex], 1);
-}
 
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {
@@ -53,7 +43,7 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
     {
         if (rxBuffer[characterIndex] == '\r' || characterIndex == UART_RX_BUFFER_SIZE - 1)
         {
-            HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_7); // Toggle LED for visual feedback
+            Led_Toggle(BLUE_LED);
             rxBuffer[0] = characterIndex + 1; // Store the length of the command in the first byte
             osMessageQueuePut(rxQueue, &rxBuffer, 0, 0);
             memset(rxBuffer, 0 , UART_RX_BUFFER_SIZE);
@@ -67,6 +57,17 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
     }
 }
 // TODO Move it to drv
+
+static void StartUART_RX(void)
+{
+    HAL_UART_Receive_IT(&huart3, &rxBuffer[characterIndex], 1);
+}
+
+void CLI_Init(void)
+{
+    rxQueue = osMessageQueueNew(RX_COMMANDS_COUNT, UART_RX_BUFFER_SIZE, NULL);
+    StartUART_RX();
+}
 
 void CLI_Task(void *argument)
 {
@@ -82,7 +83,7 @@ void CLI_Task(void *argument)
         {
             if (DEBUG_ECHO)
             {
-                LOG_DEBUG("RX: %s\n", (const char*)&rxBuffer[currentBufferIndex][1]);
+                LOG_DEBUG("RX[%d]: %s\n", rxBuffer[currentBufferIndex][0], (const char*)&rxBuffer[currentBufferIndex][1]);
             }
             Parse(rxBuffer[currentBufferIndex]);
             increment_modulo(&currentBufferIndex, RX_COMMANDS_COUNT);

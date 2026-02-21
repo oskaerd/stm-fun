@@ -26,6 +26,7 @@
 #include <string.h>
 #include "cli.h"
 #include "logger.h"
+#include "Leds.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -486,9 +487,6 @@ void StartDefaultTask(void *argument)
   /* USER CODE BEGIN 5 */
   /* Infinite loop */
   const int delay = 1000;
-  HAL_GPIO_WritePin(LD1_GPIO_Port, LD1_Pin, GPIO_PIN_RESET);
-  HAL_GPIO_WritePin(LD2_GPIO_Port, LD2_Pin, GPIO_PIN_RESET);
-  HAL_GPIO_WritePin(LD3_GPIO_Port, LD3_Pin, GPIO_PIN_RESET);
 
   // todo you know what
   const uint16_t major = 0;
@@ -499,7 +497,7 @@ void StartDefaultTask(void *argument)
 
   for(;;)
   {
-    HAL_GPIO_TogglePin(LD1_GPIO_Port, LD1_Pin);
+    Led_Toggle(GREEN_LED);
     osDelay(delay / portTICK_PERIOD_MS);
   }
   /* USER CODE END 5 */
