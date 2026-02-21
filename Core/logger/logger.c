@@ -56,14 +56,14 @@ void Logger_LogMessage(LogLevel level, const char* format, ...)
         // Log level - timestamp - message
         char* const messageBuffer = _loggerContext.loggerCircularBuffer[_loggerContext.writePtr].message;
         memset(messageBuffer, 0, MAX_LOG_MESSAGE_LENGTH);
-        int len = snprintf(messageBuffer, MAX_LOG_MESSAGE_LENGTH, "[%s][%10lu] ", logLevelStrings[level], HAL_GetTick());
+        const char* const logLeveStr = level <= LOG_LEVEL_LAST ? logLevelStrings[level] : "   ";
+        int len = snprintf(messageBuffer, MAX_LOG_MESSAGE_LENGTH, "[%s][%10lu] ", logLeveStr, HAL_GetTick());
 
         va_list args;
         va_start(args, format);
         len += vsnprintf(messageBuffer + len, MAX_LOG_MESSAGE_LENGTH - len, format, args);
         messageBuffer[len++] = '\r';
         messageBuffer[len] = '\n';
-        // if truncated, push message about that as well
         va_end(args);
 
         // todo do real timestamp
