@@ -5,7 +5,8 @@ typedef enum {
     LOG_LEVEL_DEBUG,
     LOG_LEVEL_INFO,
     LOG_LEVEL_WARNING,
-    LOG_LEVEL_ERROR
+    LOG_LEVEL_ERROR,
+    LOG_LEVEL_LAST = LOG_LEVEL_ERROR
 } LogLevel;
 
 #define LOG_DEBUG(format, ...) Logger_LogMessage(LOG_LEVEL_DEBUG, format, ##__VA_ARGS__)

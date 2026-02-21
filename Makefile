@@ -230,7 +230,8 @@ Middlewares/Third_Party/mbedTLS/library/x509_csr.c \
 Middlewares/Third_Party/mbedTLS/library/xtea.c \
 Core/Src/sysmem.c \
 Core/Src/syscalls.c \
-Core/logger/logger.c
+Core/logger/logger.c \
+Tasks/cli.c
 
 # ASM sources
 ASM_SOURCES =  \
@@ -328,6 +329,7 @@ C_INCLUDES =  \
 -IMBEDTLS/App \
 -IMiddlewares/Third_Party/LwIP/src/include \
 -IMiddlewares/Third_Party/LwIP/system \
+-IDrivers/CMSIS/Include \
 -IDrivers/STM32F7xx_HAL_Driver/Inc \
 -IDrivers/STM32F7xx_HAL_Driver/Inc/Legacy \
 -IMiddlewares/Third_Party/FreeRTOS/Source/include \
@@ -349,8 +351,9 @@ C_INCLUDES =  \
 -IMiddlewares/Third_Party/LwIP/src/include/compat/stdc \
 -IMiddlewares/Third_Party/LwIP/system/arch \
 -IMiddlewares/Third_Party/mbedTLS/include \
--IDrivers/CMSIS/Include \
--ICore/logger
+-ICore/logger \
+-ICore/utils \
+-ITasks
 
 
 # compile gcc flags

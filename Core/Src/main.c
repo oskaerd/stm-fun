@@ -23,6 +23,8 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "cli.h"
+
 #include "logger.h"
 /* USER CODE END Includes */
 
@@ -55,10 +57,10 @@ osThreadId_t defaultTaskHandle;
 const osThreadAttr_t defaultTask_attributes = {
   .name = "defaultTask",
   .stack_size = 256 * 4,
-  .priority = (osPriority_t) osPriorityNormal,
+  .priority = (osPriority_t) osPriorityLow,
 };
 /* USER CODE BEGIN PV */
-
+osThreadId_t cliTaskHandle;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -76,9 +78,14 @@ void StartDefaultTask(void *argument);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-void PlatformInit()
+static void PlatformInit()
 {
+  osThreadAttr_t taskConfig = {};
   Logger_Init(LOG_LEVEL_DEBUG);
+
+  CLI_GetTaskConfig(&taskConfig);
+  cliTaskHandle = osThreadNew(CLI_Task, NULL, &taskConfig);
+  memset(&taskConfig, 0, sizeof(taskConfig));
 }
 /* USER CODE END 0 */
 
