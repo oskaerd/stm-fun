@@ -62,7 +62,6 @@ const osThreadAttr_t defaultTask_attributes = {
   .priority = (osPriority_t) osPriorityNormal,
 };
 /* USER CODE BEGIN PV */
-osThreadId_t cliTaskHandle;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -83,12 +82,8 @@ void StartDefaultTask(void *argument);
 /* USER CODE BEGIN 0 */
 static void PlatformInit()
 {
-  osThreadAttr_t taskConfig = {};
   Logger_Init(LOG_LEVEL_DEBUG);
-
-  CLI_GetTaskConfig(&taskConfig);
-  cliTaskHandle = osThreadNew(CLI_Task, NULL, &taskConfig);
-  memset(&taskConfig, 0, sizeof(taskConfig));
+  CLI_Init();
 }
 /* USER CODE END 0 */
 

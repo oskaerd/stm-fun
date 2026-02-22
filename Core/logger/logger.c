@@ -62,8 +62,6 @@ void Logger_LogMessage(LogLevel level, const char* format, ...)
         va_list args;
         va_start(args, format);
         len += vsnprintf(messageBuffer + len, MAX_LOG_MESSAGE_LENGTH - len, format, args);
-        messageBuffer[len++] = '\r';
-        messageBuffer[len] = '\n';
         va_end(args);
 
         // todo do real timestamp

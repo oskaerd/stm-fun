@@ -164,6 +164,7 @@ Core/Src/syscalls.c \
 Core/logger/logger.c \
 Tasks/cli.c \
 Drivers/leds/Leds.c \
+Drivers/cli_uart/CliUart.c \
 Middlewares/Third_Party/LwIP/src/netif/ppp/ecp.c
 
 # ASM sources
@@ -262,6 +263,7 @@ C_INCLUDES =  \
 -IMiddlewares/Third_Party/LwIP/system \
 -IDrivers/CMSIS/Include \
 -IDrivers/leds \
+-IDrivers/cli_uart \
 -IDrivers/STM32F7xx_HAL_Driver/Inc \
 -IDrivers/STM32F7xx_HAL_Driver/Inc/Legacy \
 -IMiddlewares/Third_Party/FreeRTOS/Source/include \
@@ -283,7 +285,7 @@ C_INCLUDES =  \
 -IMiddlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 \
 -ICore/logger \
 -ICore/utils \
--ITasks
+-ITasks \
 
 
 # compile gcc flags

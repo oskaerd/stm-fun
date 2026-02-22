@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Cortex Debug (OpenOCD)",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "openocd",
+      "executable": "${workspaceFolder}/build/stm32f7.elf",
+      "gdbPath": "/usr/bin/gdb-multiarch",
+      "configFiles": [
+        "interface/stlink.cfg",
+        "target/stm32f7x.cfg"
+      ],
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "",
+      "runToMain": true,
+      "showDevDebugOutput": "raw"
+    }
+  ]
+}
